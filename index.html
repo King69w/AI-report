@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 日报 - 每日AI圈重大新闻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-tertiary: #f5f5f5;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #9ca3af;
+  --border-color: #f0f0f0;
+  --accent-color: #2563eb;
+  --hot-color: #ef4444;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.logo-mark {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--accent-color);
+  letter-spacing: -0.5px;
+}
+
+.logo-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.update-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Nav Bar */
+.nav-bar {
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-item {
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 2px;
+  background: var(--accent-color);
+  border-radius: 1px;
+}
+
+/* Main */
+.main {
+  padding: 32px 24px 48px;
+}
+
+/* Hero Section */
+.hero-section {
+  margin-bottom: 32px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.hero-main {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 16/9;
+}
+
+.hero-main .news-image-svg,
+.hero-side-item .news-image-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.hero-main:hover .news-image-svg {
+  transform: scale(1.03);
+}
+
+.hero-side-item:hover .news-image-svg {
+  transform: scale(1.05);
+}
+
+.hero-main-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.3) 60%, transparent 100%);
+  color: white;
+}
+
+.hero-main-category {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--accent-color);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hero-main-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.hero-main-summary {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+
+.hero-main-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-side-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  flex: 1;
+  min-height: 0;
+}
+
+.hero-side-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 70%, transparent 100%);
+  color: white;
+}
+
+.hero-side-category {
+  display: inline-block;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.hero-side-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Content Layout */
+.content-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* News List */
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.news-card {
+  display: flex;
+  gap: 20px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid var(--border-color);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.news-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: #e5e5e5;
+}
+
+.news-card-image {
+  width: 200px;
+  height: 140px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.news-image-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.news-card:hover .news-image-svg {
+  transform: scale(1.06);
+}
+
+.news-card-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.news-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.news-category-tag {
+  padding: 2px 8px;
+  background: #eff6ff;
+  color: var(--accent-color);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.news-card-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.news-card:hover .news-card-title {
+  color: var(--accent-color);
+}
+
+.news-card-summary {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.news-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.news-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.news-source {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hot-score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--hot-color);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.hot-score svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 120px;
+  align-self: flex-start;
+}
+
+.hot-rank-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.hot-rank-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-color);
+  font-family: 'Noto Serif SC', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hot-rank-header svg {
+  color: var(--hot-color);
+}
+
+.hot-rank-list {
+  list-style: none;
+  padding: 8px 0;
+}
+
+.hot-rank-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.hot-rank-item:hover {
+  background: var(--bg-secondary);
+}
+
+.hot-rank-number {
+  width: 20px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.hot-rank-item:nth-child(1) .hot-rank-number {
+  color: #ef4444;
+}
+
+.hot-rank-item:nth-child(2) .hot-rank-number {
+  color: #f97316;
+}
+
+.hot-rank-item:nth-child(3) .hot-rank-number {
+  color: #eab308;
+}
+
+.hot-rank-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.hot-rank-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.hot-rank-item:hover .hot-rank-title {
+  color: var(--accent-color);
+}
+
+.hot-rank-score {
+  font-size: 12px;
+  color: var(--hot-color);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hot-rank-score svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Stats Card */
+.stats-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  padding: 24px 20px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stats-number {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stats-label {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.stats-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border-color);
+}
+
+/* Footer */
+.footer {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  padding: 24px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .content-layout {
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-side {
+    flex-direction: row;
+  }
+
+  .hero-side-item {
+    aspect-ratio: 16/10;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .main {
+    padding: 20px 16px 32px;
+  }
+
+  .content-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    order: -1;
+  }
+
+  .news-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .news-card-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .hero-main-title {
+    font-size: 20px;
+  }
+
+  .hero-main-overlay {
+    padding: 20px;
+  }
+
+  .hero-side {
+    flex-direction: column;
+  }
+
+  .hero-side-item {
+    aspect-ratio: 16/9;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+}
+
+/* Loading States */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  color: var(--text-tertiary);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-skeleton {
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-hero {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-primary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-lg);
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-item {
+  height: 20px;
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-primary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  margin: 12px 20px;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-mark">AI</span>
+        <span class="logo-text">日报</span>
+      </div>
+      <div class="header-right">
+        <div class="update-time" id="updateTime">
+          <span class="pulse-dot"></span>
+          <span>实时更新中</span>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="container">
+        <ul class="nav-list" id="categoryTabs">
+          <li class="nav-item active" data-category="all">全部</li>
+          <li class="nav-item" data-category="llm">大模型</li>
+          <li class="nav-item" data-category="aigc">AIGC</li>
+          <li class="nav-item" data-category="robot">机器人</li>
+          <li class="nav-item" data-category="auto">自动驾驶</li>
+          <li class="nav-item" data-category="invest">投融资</li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main container">
+    <section class="hero-section" id="heroSection">
+    </section>
+
+    <div class="content-layout">
+      <div class="main-content">
+        <div class="section-header">
+          <h2 class="section-title">最新资讯</h2>
+          <span class="section-subtitle" id="newsCount">0 条新闻</span>
+        </div>
+        <div class="news-list" id="newsList">
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="hot-rank-card">
+          <div class="hot-rank-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+            <span>热度排行榜</span>
+          </div>
+          <ol class="hot-rank-list" id="hotRankList">
+          </ol>
+        </div>
+
+        <div class="stats-card">
+          <div class="stats-item">
+            <span class="stats-number" id="todayNews">0</span>
+            <span class="stats-label">今日新闻</span>
+          </div>
+          <div class="stats-divider"></div>
+          <div class="stats-item">
+            <span class="stats-number" id="totalHot">0</span>
+            <span class="stats-label">总热度</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 AI 日报 · 每天实时更新AI圈最新重大新闻</p>
+    </div>
+  </footer>
+
+  <script>
+function NewsImage({ category, index, variant = 'default' }) {
+  const palettes = {
+    llm: {
+      gradients: [
+        ['#667eea', '#764ba2'],
+        ['#4facfe', '#00f2fe'],
+        ['#43e97b', '#38f9d7'],
+        ['#a8edea', '#fed6e3'],
+        ['#5ee7df', '#b490ca']
+      ],
+      icon: 'M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12.99h7zm-7 0h7V20.93c-3.72-1.15-6.47-4.82-7-8.94zm0-2.99h7V5.07L5 9.07v1.93zm9-5.93v4.94h7L14 4.07z',
+      label: '大模型'
+    },
+    aigc: {
+      gradients: [
+        ['#f093fb', '#f5576c'],
+        ['#fa709a', '#fee140'],
+        ['#ff9a9e', '#fecfef'],
+        ['#a18cd1', '#fbc2eb'],
+        ['#ffecd2', '#fcb69f']
+      ],
+      icon: 'M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z',
+      label: 'AIGC'
+    },
+    robot: {
+      gradients: [
+        ['#4facfe', '#00f2fe'],
+        ['#43e97b', '#38f9d7'],
+        ['#667eea', '#764ba2'],
+        ['#00c6fb', '#005bea'],
+        ['#0093E9', '#80D0C7']
+      ],
+      icon: 'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-7 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6-6H6V6h12v10z',
+      label: '机器人'
+    },
+    auto: {
+      gradients: [
+        ['#00c6fb', '#005bea'],
+        ['#667eea', '#764ba2'],
+        ['#f093fb', '#f5576c'],
+        ['#4facfe', '#00f2fe'],
+        ['#5ee7df', '#b490ca']
+      ],
+      icon: 'M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z',
+      label: '自动驾驶'
+    },
+    invest: {
+      gradients: [
+        ['#f6d365', '#fda085'],
+        ['#ffecd2', '#fcb69f'],
+        ['#fa709a', '#fee140'],
+        ['#a8edea', '#fed6e3'],
+        ['#ff9a9e', '#fecfef']
+      ],
+      icon: 'M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z',
+      label: '投融资'
+    },
+    tech: {
+      gradients: [
+        ['#667eea', '#764ba2'],
+        ['#4facfe', '#00f2fe'],
+        ['#43e97b', '#38f9d7'],
+        ['#f093fb', '#f5576c'],
+        ['#00c6fb', '#005bea']
+      ],
+      icon: 'M21 2H3c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 14H4V5h16v11z',
+      label: '科技'
+    },
+    ai: {
+      gradients: [
+        ['#667eea', '#764ba2'],
+        ['#4facfe', '#00f2fe'],
+        ['#f093fb', '#f5576c'],
+        ['#43e97b', '#38f9d7'],
+        ['#5ee7df', '#b490ca']
+      ],
+      icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z',
+      label: 'AI'
+    }
+  };
+
+  const palette = palettes[category] || palettes.tech;
+  const gradientIndex = index % palette.gradients.length;
+  const colors = palette.gradients[gradientIndex];
+  const gradientId = `grad-${category}-${index}-${variant}`;
+
+  const shapes = [
+    `<circle cx="85%" cy="20%" r="60" fill="rgba(255,255,255,0.1)"/>`,
+    `<circle cx="15%" cy="80%" r="80" fill="rgba(255,255,255,0.08)"/>`,
+    `<rect x="70%" y="60%" width="100" height="100" rx="20" fill="rgba(255,255,255,0.06)" transform="rotate(45 120 110)"/>`,
+    `<circle cx="90%" cy="90%" r="40" fill="rgba(255,255,255,0.12)"/>`,
+    `<rect x="5%" y="10%" width="60" height="60" rx="15" fill="rgba(255,255,255,0.05)" transform="rotate(-30 35 40)"/>`
+  ];
+
+  const shape1 = shapes[index % shapes.length];
+  const shape2 = shapes[(index + 2) % shapes.length];
+  const shape3 = shapes[(index + 4) % shapes.length];
+
+  return `
+    <svg class="news-image-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:${colors[0]};stop-opacity:1" />
+          <stop offset="100%" style="stop-color:${colors[1]};stop-opacity:1" />
+        </linearGradient>
+        <filter id="blur-${gradientId}" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="30"/>
+        </filter>
+      </defs>
+      <rect width="400" height="225" fill="url(#${gradientId})"/>
+      <g filter="url(#blur-${gradientId})">
+        ${shape1}
+        ${shape2}
+        ${shape3}
+      </g>
+      <g class="news-image-icon" transform="translate(200, 112.5)">
+        <g transform="translate(-24, -24)" fill="rgba(255,255,255,0.9)">
+          <path d="${palette.icon}"/>
+        </g>
+      </g>
+      <text x="20" y="200" fill="rgba(255,255,255,0.7)" font-size="12" font-weight="600" font-family="system-ui, sans-serif">
+        ${palette.label}
+      </text>
+    </svg>
+  `;
+}
+
+let currentCategory = 'all';
+let newsData = [];
+let isLoading = true;
+
+const RSS_SOURCES = [
+  {
+    name: '机器之心',
+    url: 'https://www.jiqizhixin.com/rss',
+    category: 'ai'
+  },
+  {
+    name: '36氪',
+    url: 'https://36kr.com/feed',
+    category: 'tech'
+  },
+  {
+    name: '虎嗅',
+    url: 'https://www.huxiu.com/rss/0.xml',
+    category: 'tech'
+  },
+  {
+    name: '量子位',
+    url: 'https://www.qbitai.com/feed',
+    category: 'ai'
+  },
+  {
+    name: 'InfoQ 中文',
+    url: 'https://feed.infoq.cn/topic/ai',
+    category: 'tech'
+  },
+  {
+    name: '极客公园',
+    url: 'https://www.geekpark.net/rss',
+    category: 'tech'
+  }
+];
+
+const CATEGORY_MAP = {
+  all: '全部',
+  llm: '大模型',
+  aigc: 'AIGC',
+  robot: '机器人',
+  auto: '自动驾驶',
+  invest: '投融资',
+  tech: '科技',
+  ai: 'AI'
+};
+
+function formatNumber(num) {
+  if (num >= 10000) {
+    return (num / 10000).toFixed(1) + '万';
+  }
+  return num.toLocaleString();
+}
+
+function formatTimeAgo(dateString) {
+  const date = new Date(dateString);
+  const now = new Date();
+  const diff = (now - date) / 1000;
+
+  if (diff < 60) return '刚刚';
+  if (diff < 3600) return Math.floor(diff / 60) + '分钟前';
+  if (diff < 86400) return Math.floor(diff / 3600) + '小时前';
+  if (diff < 604800) return Math.floor(diff / 86400) + '天前';
+  return date.toLocaleDateString('zh-CN');
+}
+
+function stripHtml(html) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return tmp.textContent || tmp.innerText || '';
+}
+
+function generateHotScore(item, index) {
+  const baseScore = 10000 - (index * 500);
+  const recencyBonus = Math.max(0, 5000 - (Date.now() - new Date(item.pubDate).getTime()) / 10000);
+  return Math.floor(baseScore + recencyBonus + Math.random() * 1000);
+}
+
+function detectCategory(title, description) {
+  const text = (title + ' ' + description).toLowerCase();
+  
+  const llmKeywords = ['gpt', 'llm', '大模型', '语言模型', 'chatgpt', 'claude', 'gemini', '文心', '通义', '智谱', 'model'];
+  const aigcKeywords = ['aigc', '生成式', '文生图', 'stable diffusion', 'midjourney', 'sora', '视频生成', 'ai art', '图像生成'];
+  const robotKeywords = ['robot', '机器人', 'atlas', 'optimus', '人形', '四足', '宇树', '波士顿'];
+  const autoKeywords = ['自动驾驶', 'autonomous', 'noa', 'ngp', 'tesla', 'waymo', '小鹏', '理想', '车'];
+  const investKeywords = ['融资', '投资', 'ipo', 'funding', 'billion', '亿美元', '上市', '收购'];
+
+  if (investKeywords.some(k => text.includes(k))) return 'invest';
+  if (autoKeywords.some(k => text.includes(k))) return 'auto';
+  if (robotKeywords.some(k => text.includes(k))) return 'robot';
+  if (aigcKeywords.some(k => text.includes(k))) return 'aigc';
+  if (llmKeywords.some(k => text.includes(k))) return 'llm';
+  return 'tech';
+}
+
+async function fetchRSSData() {
+  const results = [];
+  
+  for (const source of RSS_SOURCES) {
+    try {
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(source.url)}&count=10`;
+      const response = await fetch(apiUrl);
+      
+      if (!response.ok) continue;
+      
+      const data = await response.json();
+      
+      if (data.status === 'ok' && data.items) {
+        data.items.forEach((item, index) => {
+          const category = detectCategory(item.title, item.description || '');
+          results.push({
+            id: `${source.name}-${index}-${Date.now()}`,
+            title: stripHtml(item.title).substring(0, 100),
+            summary: stripHtml(item.description || item.content || '').substring(0, 200),
+            source: source.name,
+            publishTime: formatTimeAgo(item.pubDate),
+            pubDate: item.pubDate,
+            hotScore: 0,
+            category: category,
+            link: item.link,
+            isTop: false
+          });
+        });
+      }
+    } catch (error) {
+      console.warn(`Failed to fetch ${source.name}:`, error);
+    }
+  }
+  
+  results.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+  results.forEach((item, index) => {
+    item.hotScore = generateHotScore(item, index);
+  });
+  
+  return results;
+}
+
+function getFilteredNews() {
+  if (currentCategory === 'all') {
+    return [...newsData];
+  }
+  return newsData.filter(item => item.category === currentCategory);
+}
+
+function getTopNews() {
+  return [...newsData]
+    .sort((a, b) => b.hotScore - a.hotScore)
+    .slice(0, 3);
+}
+
+function getHotRank() {
+  return [...newsData].sort((a, b) => b.hotScore - a.hotScore).slice(0, 10);
+}
+
+function renderHeroSection() {
+  const heroSection = document.getElementById('heroSection');
+  
+  if (isLoading) {
+    heroSection.innerHTML = '<div class="loading-skeleton"><div class="skeleton-hero"></div></div>';
+    return;
+  }
+  
+  const topNews = getTopNews();
+  
+  if (topNews.length === 0) {
+    heroSection.style.display = 'none';
+    return;
+  }
+
+  const mainNews = topNews[0];
+  const sideNews = topNews.slice(1, 3);
+
+  let sideHtml = '';
+  sideNews.forEach((news, idx) => {
+    sideHtml += `
+      <div class="hero-side-item" data-id="${news.id}">
+        ${NewsImage({ category: news.category, index: idx + 10, variant: 'hero-side' })}
+        <div class="hero-side-overlay">
+          <span class="hero-side-category">${CATEGORY_MAP[news.category] || '科技'}</span>
+          <h3 class="hero-side-title">${news.title}</h3>
+        </div>
+      </div>
+    `;
+  });
+
+  heroSection.innerHTML = `
+    <div class="hero-grid">
+      <div class="hero-main" data-id="${mainNews.id}">
+        ${NewsImage({ category: mainNews.category, index: 0, variant: 'hero-main' })}
+        <div class="hero-main-overlay">
+          <span class="hero-main-category">${CATEGORY_MAP[mainNews.category] || '科技'}</span>
+          <h1 class="hero-main-title">${mainNews.title}</h1>
+          <p class="hero-main-summary">${mainNews.summary}</p>
+          <div class="hero-main-meta">
+            <span>${mainNews.source}</span>
+            <span>·</span>
+            <span>${mainNews.publishTime}</span>
+            <span>·</span>
+            <span>🔥 ${formatNumber(mainNews.hotScore)} 热度</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-side">
+        ${sideHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderNewsList() {
+  const newsList = document.getElementById('newsList');
+  
+  if (isLoading) {
+    newsList.innerHTML = `
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>正在获取最新新闻...</p>
+      </div>
+    `;
+    return;
+  }
+  
+  const filteredNews = getFilteredNews().filter(item => !getTopNews().includes(item));
+  const newsCount = document.getElementById('newsCount');
+  
+  const totalCount = getFilteredNews().length;
+  newsCount.textContent = `${totalCount} 条新闻`;
+
+  if (filteredNews.length === 0) {
+    newsList.innerHTML = '<p style="text-align:center;color:var(--text-tertiary);padding:40px 0;">暂无相关新闻</p>';
+    return;
+  }
+
+  newsList.innerHTML = filteredNews.map((news, index) => `
+    <article class="news-card" data-id="${news.id}" style="animation-delay: ${index * 0.05}s">
+      <div class="news-card-image">
+        ${NewsImage({ category: news.category, index, variant: 'card' })}
+      </div>
+      <div class="news-card-content">
+        <div>
+          <div class="news-card-top">
+            <span class="news-category-tag">${CATEGORY_MAP[news.category] || '科技'}</span>
+          </div>
+          <h3 class="news-card-title">${news.title}</h3>
+          <p class="news-card-summary">${news.summary}</p>
+        </div>
+        <div class="news-card-bottom">
+          <div class="news-card-meta">
+            <span class="news-source">${news.source}</span>
+            <span>·</span>
+            <span>${news.publishTime}</span>
+          </div>
+          <div class="hot-score">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+            </svg>
+            ${formatNumber(news.hotScore)}
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderHotRank() {
+  const hotRankList = document.getElementById('hotRankList');
+  
+  if (isLoading) {
+    hotRankList.innerHTML = `
+      <div class="loading-skeleton">
+        ${Array(10).fill().map(() => '<div class="skeleton-item"></div>').join('')}
+      </div>
+    `;
+    return;
+  }
+  
+  const hotRank = getHotRank();
+
+  hotRankList.innerHTML = hotRank.map((news, index) => `
+    <li class="hot-rank-item" data-id="${news.id}">
+      <span class="hot-rank-number">${index + 1}</span>
+      <div class="hot-rank-content">
+        <p class="hot-rank-title">${news.title}</p>
+        <span class="hot-rank-score">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+          </svg>
+          ${formatNumber(news.hotScore)}
+        </span>
+      </div>
+    </li>
+  `).join('');
+}
+
+function renderStats() {
+  const todayNews = document.getElementById('todayNews');
+  const totalHot = document.getElementById('totalHot');
+  
+  if (isLoading) {
+    todayNews.textContent = '--';
+    totalHot.textContent = '--';
+    return;
+  }
+  
+  todayNews.textContent = newsData.length;
+  const total = newsData.reduce((sum, item) => sum + item.hotScore, 0);
+  totalHot.textContent = formatNumber(total);
+}
+
+function updateTime() {
+  const updateTimeEl = document.getElementById('updateTime');
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  updateTimeEl.innerHTML = `
+    <span class="pulse-dot"></span>
+    <span>更新于 ${timeStr}</span>
+  `;
+}
+
+async function refreshNewsData() {
+  try {
+    isLoading = true;
+    renderHeroSection();
+    renderNewsList();
+    renderHotRank();
+    renderStats();
+    
+    const newData = await fetchRSSData();
+    newsData = newData;
+    isLoading = false;
+    
+    renderHeroSection();
+    renderNewsList();
+    renderHotRank();
+    renderStats();
+    updateTime();
+    
+  } catch (error) {
+    console.error('Failed to refresh news:', error);
+    isLoading = false;
+    newsData = [];
+    renderNewsList();
+    renderStats();
+  }
+}
+
+function initCategoryTabs() {
+  const tabs = document.querySelectorAll('.nav-item');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentCategory = tab.dataset.category;
+      renderNewsList();
+    });
+  });
+}
+
+function openNewsLink(id) {
+  const news = newsData.find(item => item.id === id);
+  if (news && news.link) {
+    window.open(news.link, '_blank');
+  }
+}
+
+function initNewsClickHandlers() {
+  document.addEventListener('click', (e) => {
+    const newsCard = e.target.closest('.news-card');
+    const hotRankItem = e.target.closest('.hot-rank-item');
+    const heroMain = e.target.closest('.hero-main');
+    const heroSideItem = e.target.closest('.hero-side-item');
+
+    if (newsCard && newsCard.dataset.id) {
+      openNewsLink(newsCard.dataset.id);
+    } else if (hotRankItem && hotRankItem.dataset.id) {
+      openNewsLink(hotRankItem.dataset.id);
+    } else if (heroMain && heroMain.dataset.id) {
+      openNewsLink(heroMain.dataset.id);
+    } else if (heroSideItem && heroSideItem.dataset.id) {
+      openNewsLink(heroSideItem.dataset.id);
+    }
+  });
+}
+
+function init() {
+  renderHeroSection();
+  renderNewsList();
+  renderHotRank();
+  renderStats();
+  updateTime();
+  initCategoryTabs();
+  initNewsClickHandlers();
+  
+  refreshNewsData();
+  
+  setInterval(updateTime, 1000);
+  setInterval(refreshNewsData, 300000);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
